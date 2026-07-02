@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yuzuru Hanyu Costume Archive</title>
+    <!-- Tailwind CSS for modern, responsive layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for clean icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500&display=swap');
+        .font-display { font-family: 'Cinzel', serif; }
+        .font-sans { font-family: 'Inter', sans-serif; }
+        .blur-backdrop { backdrop-filter: blur(8px); }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-cyan-500 selection:text-slate-900">
+
+    <!-- Hero / Header Section -->
+    <header class="relative overflow-hidden bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-slate-900 via-purple-950 to-slate-950 border-b border-slate-800/60 py-20 px-6 text-center">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=1200')] bg-cover bg-center opacity-10 mix-blend-overlay"></div>
+        <div class="relative max-w-4xl mx-auto space-y-4">
+            <span class="text-xs font-semibold tracking-[0.3em] text-cyan-400 uppercase">The Ice Runway Artistry</span>
+            <h1 class="text-4xl md:text-6xl font-display font-bold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-teal-200 via-cyan-100 to-purple-300">
+                Yuzuru Hanyu
+            </h1>
+            <p class="text-lg md:text-xl font-display font-light text-slate-300 tracking-widest uppercase">
+                Visual Costume Archive
+            </p>
+            <div class="h-[1px] w-24 bg-gradient-to-r from-transparent via-cyan-500 to-transparent mx-auto my-4"></div>
+            <p class="max-w-xl mx-auto text-sm md:text-base text-slate-400 font-light leading-relaxed">
+                An interactive showcase celebrating the legendary duality, storytelling, and intricate craftsmanship behind the two-time Olympic Champion's most iconic masterpieces, heavily featuring the haute couture designs of Satomi Ito and Johnny Weir.
+            </p>
+        </div>
+    </header>
+
+    <!-- Interactive Navigation / Filter Bar -->
+    <nav class="sticky top-0 z-40 bg-slate-950/80 blur-backdrop border-b border-slate-800 px-4 py-4">
+        <div class="max-w-6xl mx-auto flex flex-wrap gap-2 items-center justify-center md:justify-between">
+            <div class="flex items-center gap-2 text-xs font-semibold tracking-wider text-slate-400 uppercase">
+                <i class="fa-solid fa-sliders text-cyan-400"></i> Filter Collection:
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <button onclick="filterCostumes('all')" id="btn-all" class="filter-btn px-4 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all duration-300 bg-cyan-500 text-slate-950 font-semibold shadow-[0_0_15px_rgba(6,182,212,0.3)]">
+                    All Eras
+                </button>
+                <button onclick="filterCostumes('olympic')" id="btn-olympic" class="filter-btn px-4 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all duration-300 bg-slate-900 text-slate-400 hover:bg-slate-800 hover:text-slate-200">
+                    Olympic Gold Masterpieces
+                </button>
+                <button onclick="filterCostumes('classic')" id="btn-classic" class="filter-btn px-4 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all duration-300 bg-slate-900 text-slate-400 hover:bg-slate-800 hover:text-slate-200">
+                    Classic Programs
+                </button>
+                <button onclick="filterCostumes('pro')" id="btn-pro" class="filter-btn px-4 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all duration-300 bg-slate-900 text-slate-400 hover:bg-slate-800 hover:text-slate-200">
+                    Professional Era
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Costume Grid Container -->
+    <main class="max-w-6xl mx-auto px-4 py-12">
+        <div id="costume-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 transition-all duration-500">
+            <!-- Cards will be dynamically populated via JS -->
+        </div>
+    </main>
+
+    <!-- Dynamic Modal for Deep Dive Image & Details View -->
+    <div id="detail-modal" class="fixed inset-0 z-50 invisible opacity-0 transition-all duration-300 flex items-center justify-center p-4 md:p-6">
+        <div class="absolute inset-0 bg-slate-950/90 blur-backdrop" onclick="closeModal()"></div>
+        <div class="relative bg-slate-900 border border-slate-800 max-w-4xl w-full rounded-2xl overflow-hidden shadow-2xl flex flex-col md:flex-row max-h-[90vh] md:max-h-[80vh]">
+            <button onclick="closeModal()" class="absolute top-4 right-4 z-10 bg-slate-950/60 text-slate-400 hover:text-slate-100 p-2.5 rounded-full transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <!-- Left Side: Interactive Visual -->
+            <div class="w-full md:w-1/2 relative bg-slate-950 flex items-center justify-center min-h-[300px] md:min-h-0">
+                <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent opacity-60"></div>
+                <div class="absolute bottom-4 left-4 bg-slate-950/60 border border-slate-800/80 px-3 py-1 rounded-md text-xs text-slate-400 font-light">
+                    Visual Placeholder • Replace with local photo
+                </div>
+            </div>
+            <!-- Right Side: Text Insights -->
+            <div class="w-full md:w-1/2 p-6 md:p-8 overflow-y-auto space-y-6 flex flex-col justify-between">
+                <div class="space-y-4">
+                    <span id="modal-tag" class="inline-block text-[10px] font-semibold tracking-widest text-cyan-400 uppercase bg-cyan-950/50 border border-cyan-800/50 px-2.5 py-0.5 rounded"></span>
+                    <h2 id="modal-title" class="text-2xl font-display font-bold text-slate-100"></h2>
+                    <p id="modal-program" class="text-sm italic text-slate-400 flex items-center gap-2">
+                        <i class="fa-solid fa-music text-xs text-purple-400"></i> <span></span>
+                    </p>
+                    <div class="h-[1px] bg-slate-800 w-full"></div>
+                    <p id="modal-desc" class="text-sm text-slate-300 font-light leading-relaxed"></p>
+                </div>
+                
+                <div class="pt-6 border-t border-slate-800/80 space-y-2">
+                    <div class="flex items-center justify-between text-xs font-light">
+                        <span class="text-slate-500">Designer:</span>
+                        <span id="modal-designer" class="text-slate-300 font-medium"></span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs font-light">
+                        <span class="text-slate-500">Key Elements:</span>
+                        <span id="modal-details" class="text-cyan-300 font-light text-right max-w-[70%] truncate"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-900 py-12 px-4 text-center text-xs font-light text-slate-500 space-y-2">
+        <p>© Portfolio Archive. Built for GitHub Pages.</p>
+        <p class="max-w-md mx-auto text-slate-600 leading-normal">
+            To personalize this repository, drop your own photos of Yuzuru into an <code class="bg-slate-900 px-1 py-0.5 rounded text-slate-400">/images</code> folder and map the image properties in the underlying script data arrays.
+        </p>
+    </footer>
+
+    <!-- Core Interactive Script Logic -->
+    <script>
+        // High fidelity database capturing precise historical context of Hanyu's costumes
+        const costumeData = [
+            {
+                id: "seimei",
+                title: "SEIMEI",
+                program: "Free Skate (2015-2018, Pyeongchang Gold)",
+                category: "olympic",
+                designer: "Satomi Ito",
+                details: "Heian period hunting dress (Kariginu), 5-color pentagram star, gold-purple beads",
+                description: "Perhaps his most historical piece, designed intentionally to evoke feathers and samurai armor. The Pyeongchang variant shifted to a regal gold and purple color structure to maximize contrast on Olympic television screens while remaining exceptionally light weight.",
+                image: "https://images.unsplash.com/photo-1518156677180-95a2893f3e9f?q=80&w=600" // Premium placeholder
+            },
+            {
+                id: "chopin",
+                title: "Ballade No. 1",
+                program: "Short Program (2014-2020, Chopin)",
+                category: "olympic",
+                designer: "Satomi Ito",
+                details: "White/Blue gradient ombre, gold waist accents, custom-weighted rhinestones",
+                description: "An ethereal composition featuring delicate ombre transformations mimicking standard water colors. Hanyu actively worked alongside the designer, asking for specific changes to avoid sleeve droopiness and maintain perfectly seamless aerodynamic line structures during high velocity quad rotations.",
+                image: "https://images.unsplash.com/photo-1547153760-18fc86324498?q=80&w=600"
+            },
+            {
+                id: "origin",
+                title: "Origin (Purple Version)",
+                program: "Free Skate (2019-2020, Tribute to Plushenko)",
+                category: "classic",
+                designer: "Satomi Ito",
+                details: "Deep royal purple, 3D body-molded roses, feather wings along spine",
+                description: "A dark, highly romantic masterpiece covered in hand-stitched 3D lace roses, butterfly motifs, and feather arrangements extending along his shoulder blades. A replica of this legendary piece is displayed in Madame Tussauds Tokyo.",
+                image: "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=600"
+            },
+            {
+                id: "tenchi",
+                title: "Ten to Chi to (Heaven and Earth)",
+                program: "Free Skate (2021-2022, Beijing Olympics)",
+                category: "olympic",
+                designer: "Satomi Ito",
+                details: "Teal-aquamarine canvas, embroidered birds, gold cherry blossoms",
+                description: "A visually striking warrior palette capturing the essence of historical samurai Uesugi Kenshin. The costume features hand-painted silk mesh panels blending seamlessly with custom floral overlays and flying birds representing high spiritual transcendence.",
+                image: "https://images.unsplash.com/photo-1502082553048-f009c37129b9?q=80&w=600"
+            },
+            {
+                id: "parisienne",
+                title: "Parisienne Walkways",
+                program: "Short Program (2014, Sochi Gold)",
+                category: "olympic",
+                designer: "Johnny Weir (Original concept reconstruction)",
+                details: "Glitter-fused bright blue button-down shirt, structured black trousers",
+                description: "The historical outfit that helped cross the 100-point barrier in Sochi. Originally conceived in deep charcoal black, the color was proactively altered to a brilliant sapphire blue to catch rink reflections flawlessly.",
+                image: "https://images.unsplash.com/photo-1508739773434-c26b3d09e071?q=80&w=600"
+            },
+            {
+                id: "gift",
+                title: "Firebird / GIFT Special",
+                program: "GIFT Solo Ice Show (Tokyo Dome, 2023)",
+                category: "pro",
+                designer: "Satomi Ito / Team Production",
+                details: "Fiery crimson gradients, gold leaf accents, dynamic crystalline structural armor",
+                description: "Constructed purposefully to carry immense narrative presence across massive arena spaces like the Tokyo Dome. The costume utilizes deep fire gradient fabrics alongside structural stones that shimmer under high-intensity performance spotlights.",
+                image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=600"
+            }
+        ];
+
+        // Renders database dynamic components cleanly into the grid
+        function renderGrid(items) {
+            const grid = document.getElementById('costume-grid');
+            grid.innerHTML = '';
+            
+            items.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = "group bg-slate-900/40 border border-slate-800/80 rounded-2xl overflow-hidden hover:border-cyan-500/50 transition-all duration-300 hover:-translate-y-1 shadow-lg flex flex-col cursor-pointer";
+                card.setAttribute('onclick', `openModal('${item.id}')`);
+                card.style.animation = `fadeIn 0.4s ease-out both ${index * 0.05}s`;
+                
+                card.innerHTML = `
+                    <div class="h-64 relative bg-slate-950 overflow-hidden">
+                        <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/10 to-transparent"></div>
+                        <span class="absolute top-3 right-3 text-[9px] tracking-widest font-semibold bg-slate-950/70 border border-slate-800 text-slate-300 px-2 py-0.5 rounded uppercase">
+                            ${item.category}
+                        </span>
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between space-y-4">
+                        <div class="space-y-1">
+                            <h3 class="text-lg font-display font-bold text-slate-100 group-hover:text-cyan-400 transition-colors">${item.title}</h3>
+                            <p class="text-xs text-slate-400 italic line-clamp-1">${item.program}</p>
+                        </div>
+                        <p class="text-xs text-slate-400 font-light line-clamp-2 leading-relaxed">${item.description}</p>
+                        <div class="pt-3 border-t border-slate-800/60 flex justify-between items-center text-[11px] text-slate-500">
+                            <span>By: ${item.designer}</span>
+                            <span class="text-cyan-500/70 group-hover:text-cyan-400 flex items-center gap-1 transition-colors">
+                                View Details <i class="fa-solid fa-arrow-right-long text-[10px]"></i>
+                            </span>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Active front-end tag filtering logic
+        function filterCostumes(cat) {
+            // Manage UI Button State Transitions
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.className = "filter-btn px-4 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all duration-300 bg-slate-900 text-slate-400 hover:bg-slate-800 hover:text-slate-200";
+            });
+            
+            const activeBtn = document.getElementById(`btn-${cat}`);
+            if (activeBtn) {
+                activeBtn.className = "filter-btn px-4 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all duration-300 bg-cyan-500 text-slate-950 font-semibold shadow-[0_0_15px_rgba(6,182,212,0.3)]";
+            }
+
+            if (cat === 'all') {
+                renderGrid(costumeData);
+            } else {
+                const filtered = costumeData.filter(item => item.category === cat);
+                renderGrid(filtered);
+            }
+        }
+
+        // Modal Presentation Management
+        function openModal(id) {
+            const data = costumeData.find(item => item.id === id);
+            if (!data) return;
+
+            document.getElementById('modal-img').src = data.image;
+            document.getElementById('modal-img').alt = data.title;
+            document.getElementById('modal-title').innerText = data.title;
+            document.getElementById('modal-tag').innerText = data.category + " Collection";
+            document.getElementById('modal-program').querySelector('span').innerText = data.program;
+            document.getElementById('modal-desc').innerText = data.description;
+            document.getElementById('modal-designer').innerText = data.designer;
+            document.getElementById('modal-details').innerText = data.details;
+
+            const modal = document.getElementById('detail-modal');
+            modal.classList.remove('invisible', 'opacity-0');
+            document.body.style.overflow = 'hidden'; // Lock scrolling
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('detail-modal');
+            modal.classList.add('invisible', 'opacity-0');
+            document.body.style.overflow = ''; // Unlock scrolling
+        }
+
+        // Global keydown listeners for professional accessibility standards
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // Dynamic keyframe animations embedded directly onto runtime style headers
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Bootstrap initialization
+        window.onload = () => { renderGrid(costumeData); };
+    </script>
+</body>
+</html>
